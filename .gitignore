@@ -1,0 +1,26 @@
+# IDE settings
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+# Build outputs
+bin/
+obj/
+**/bin/
+**/obj/
+
+# Logs and temp files
+*.log
+*.tmp
+*.pid
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Environment overrides
+docker-compose.override.yml
+.env

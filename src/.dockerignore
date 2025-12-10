@@ -1,0 +1,15 @@
+# Keep Docker context small
+bin
+obj
+**/bin
+**/obj
+*.user
+*.suo
+*.userprefs
+.vscode
+.vs
+.idea
+.git
+.gitignore
+Dockerfile.*
+*.md
