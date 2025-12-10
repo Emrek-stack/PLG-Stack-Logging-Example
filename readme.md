@@ -1,38 +1,30 @@
-Nasıl Çalıştıracaksın?
-Dosyaları yukarıdaki yapıda oluştur.
+## .NET + Observability Sandbox
 
-Terminalden projenin ana dizininde şu komutu çalıştır:
+.NET web uygulaması için log, metric ve trace trafiğini toplayıp Grafana ile gözlemlemek için hazırlanmış docker-compose senaryosu.
 
-Bash
+### Gereksinimler
+- Docker & Docker Compose
+- 2 GB+ boş RAM (stress endpoint'leri RAM/CPU tüketir)
 
+### Hızlı Başlangıç
+```bash
 docker-compose up -d --build
-Container'ların ayağa kalkmasını bekle (docker-compose ps ile kontrol et).
+docker-compose ps   # container'ların ayağa kalktığını doğrula
+```
 
-Test ve Gözlem Senaryosu
-1. Trafik Yarat: Tarayıcından veya Postman'den şu adreslere git:
+### Trafik Üret ve Gözlemle
+- **Log üretimi:** `http://localhost:5000/`
+- **CPU stresi:** `http://localhost:5000/cpu-stress`
+- **RAM stresi:** `http://localhost:5000/memory-stress` (birkaç kez tetikle)
+- **Deadlock testi:** `http://localhost:5000/deadlock` (istek takılı kalır)
 
-http://localhost:5000/ (Log üretir)
+### Grafana Kurulumu
+1) `http://localhost:3000` (kullanıcı/parola: `admin`/`admin`)
+2) `Connections > Data Sources` üzerinden ekle:
+   - **Prometheus** → URL: `http://prometheus:9090` → **Save & Test**
+   - **Loki** → URL: `http://loki:3100` → **Save & Test**
 
-http://localhost:5000/cpu-stress (CPU metriğini zıplatır)
-
-http://localhost:5000/memory-stress (Birkaç kez bas, RAM kullanımını artır)
-
-http://localhost:5000/deadlock (Sayfa dönmeyecek, kilitlenecek)
-
-2. Grafana Kurulumu:
-
-http://localhost:3000 adresine git (User: admin, Pass: admin).
-
-Connections > Data Sources menüsüne git.
-
-Add Data Source -> Prometheus:
-
-URL: http://prometheus:9090
-
-"Save & Test" de.
-
-Add Data Source -> Loki:
-
-URL: http://loki:3100
-
-"Save & Test" de.
+### Faydalı İpuçları
+- Logları Loki'de incelemek için Grafana'da **Explore > Loki** seç, `{{service_name="app"}}` benzeri label filtreleri kullan.
+- CPU/Mem endpoint'lerini arka arkaya tetikleyerek Prometheus'ta anlık metric yükselişlerini izle.
+- Container loglarını hızlıca görmek için: `docker-compose logs -f app api gateway` (servis adlarını kendi compose içeriğine göre güncelle).

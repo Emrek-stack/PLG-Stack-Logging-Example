@@ -24,3 +24,5 @@ Thumbs.db
 # Environment overrides
 docker-compose.override.yml
 .env
+
+.fake
